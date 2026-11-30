@@ -156,44 +156,11 @@ public class GameApp
 			instance.AdsPoped = false;
 			Application.targetFrameRate = 240;
 			instance.userState.mGraphicQuality.ApplayQuality();
-			if (Application.platform == RuntimePlatform.Android && AndroidPluginScript.CheckDevice() == 1)
-			{
-				Debug.Log("sheild check");
-				DebugUI.selectResolution = DebugUI.selectResolution + nvsyscaps.GpuFamily.ToString() + " ";
-				if (nvsyscaps.GpuFamily < nvsyscaps.Nv_TegraGpuFamily.TEGRA_GPU_T4T4i)
-				{
-					List<AndroidResolution> list = new List<AndroidResolution>();
-					list.Add(new AndroidResolution(1.7777778f, 1280, 720));
-					list.Add(new AndroidResolution(1.3333334f, 1024, 768));
-					list.Add(new AndroidResolution(1.5f, 960, 640));
-					list.Add(new AndroidResolution(1.6f, 1280, 800));
-					List<AndroidResolution> list2 = list;
-					float num = (float)Screen.width / (float)Screen.height;
-					float num2 = 100f;
-					AndroidResolution androidResolution = null;
-					foreach (AndroidResolution item in list2)
-					{
-						float num3 = Math.Abs(num - item.ratio);
-						if (num3 < num2 && Screen.width >= item.width && Screen.height >= item.height)
-						{
-							num2 = num3;
-							androidResolution = item;
-						}
-					}
-					if (androidResolution != null)
-					{
-						Screen.SetResolution(androidResolution.width, androidResolution.height, true);
-						string selectResolution = DebugUI.selectResolution;
-						DebugUI.selectResolution = selectResolution + androidResolution.width + "X" + androidResolution.height + " Changed!";
-					}
-					else
-					{
-						string selectResolution = DebugUI.selectResolution;
-						DebugUI.selectResolution = selectResolution + Screen.width + "X" + Screen.height + " Default!";
-					}
-				}
-			}
-		}
+            if (!Application.isMobilePlatform)
+            {
+                Application.runInBackground = true;
+            }
+        }
 		return instance;
 	}
 

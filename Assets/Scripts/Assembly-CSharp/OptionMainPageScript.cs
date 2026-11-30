@@ -258,7 +258,35 @@ public class OptionMainPageScript : MonoBehaviour, UIMsgListener
 		}
 	}
 
-	private void ChangeToAccountPage()
+    public static bool IsPC()
+    {
+        return Application.platform == RuntimePlatform.OSXEditor || Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.OSXPlayer || Application.platform == RuntimePlatform.LinuxEditor || Application.platform == RuntimePlatform.LinuxPlayer;
+    }
+
+    private void OnGUI()
+    {
+        if (IsPC())
+        {
+            if (!gameObject.activeInHierarchy) return;
+
+            GUIStyle style = new GUIStyle(GUI.skin.button);
+            style.fontSize = 16;
+            style.fontStyle = FontStyle.Bold;
+            style.normal.textColor = Color.white;
+
+            EDevicePlatform currentPlatform = PlatformSwitcher.GetPlatform();
+            string buttonText = "Login Platform: " + currentPlatform.ToString() + " (Click to Switch)";
+
+            if (GUI.Button(new Rect(20, 20, 350, 50), buttonText, style))
+            {
+                PlatformSwitcher.Toggle();
+
+                AudioManager.GetInstance().PlaySound(AudioName.MENU_BOTTON_OK);
+            }
+        }
+    }
+
+    private void ChangeToAccountPage()
 	{
 		AccountPage.SetActive(true);
 		base.gameObject.SetActive(false);

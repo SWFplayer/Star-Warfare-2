@@ -9,19 +9,18 @@ public class AndroidPluginScript
 
     public static string GetMacAddress()
     {
-        return System.Environment.MachineName;
+        return DeviceId.GetAndroidId();
     }
 
     public static string GetAndroidId()
     {
-        return System.Environment.UserName;
+        return DeviceId.GetAndroidId();
     }
 
     public static void GetIsVideoRebirth(bool VideoRebirth)
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("GetIsVideoRebirth", VideoRebirth);
         }
         else
         {
@@ -31,10 +30,6 @@ public class AndroidPluginScript
 
     public static bool IsReadyAdcolony()
     {
-        if (!IsPC())
-        {
-            return CurrentActivity.getInstance().JavaObject.Call<bool>("IsReadyAdcolony", new object[0]);
-        }
         return true;
     }
 
@@ -42,7 +37,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("InitAds");
         }
         else
         {
@@ -54,7 +48,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("AppsFlyerTracker");
         }
         else
         {
@@ -66,7 +59,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("AppsflyertackRegistration");
         }
         else
         {
@@ -78,7 +70,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallTapjoyOfferWall");
         }
         else
         {
@@ -90,7 +81,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("GetTapJoyPoints");
         }
         else
         {
@@ -102,7 +92,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("ShowTapjoyDialog", num);
         }
         else
         {
@@ -114,7 +103,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("ShowNativeXDialog", num);
         }
         else
         {
@@ -126,7 +114,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallFlurryAds");
         }
         else
         {
@@ -138,7 +125,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallSponsorPayOfferWall");
         }
         else
         {
@@ -150,7 +136,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallAdcolonyVideo");
         }
         else
         {
@@ -162,7 +147,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallAdcolonyRewardVideo");
         }
         else
         {
@@ -174,7 +158,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("CallNativeXAds");
         }
         else
         {
@@ -184,16 +167,12 @@ public class AndroidPluginScript
 
     public static string GetCurrentLanguage()
     {
-        if (!IsPC())
-        {
-            return CurrentActivity.getInstance().JavaObject.Call<string>("getCurrentLanguage", new object[0]);
-        }
         return "en";
     }
 
     public static bool IsPC()
     {
-        return Application.platform == RuntimePlatform.OSXEditor || Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor;
+        return Application.platform == RuntimePlatform.OSXEditor || Application.platform == RuntimePlatform.WindowsPlayer || Application.platform == RuntimePlatform.WindowsEditor || Application.platform == RuntimePlatform.OSXPlayer || Application.platform == RuntimePlatform.LinuxEditor || Application.platform == RuntimePlatform.LinuxPlayer;
     }
 
     public static int GetRandom(int randomMax)
@@ -205,28 +184,16 @@ public class AndroidPluginScript
 
     public static int CheckDevice()
     {
-        if (!IsPC())
-        {
-            return CurrentActivity.getInstance().JavaObject.Call<int>("CheckDevice", new object[0]);
-        }
         return 1;
     }
 
     public static bool isCheckNvsyscaps()
     {
-        if (!IsPC())
-        {
-            return CurrentActivity.getInstance().JavaObject.Call<bool>("isCheckNvsyscaps", new object[0]);
-        }
         return true;
     }
 
     public static int GetVersionType()
     {
-        if (!IsPC())
-        {
-            return CurrentActivity.getInstance().JavaObject.Call<int>("GetVersionType", new object[0]);
-        }
         return 1;
     }
 
@@ -234,7 +201,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("ShowAPPUrl", type);
         }
         else
         {
@@ -246,7 +212,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("initNativeX");
         }
         else
         {
@@ -258,7 +223,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("initAdColony");
         }
         else
         {
@@ -270,7 +234,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("initChartboost");
         }
         else
         {
@@ -282,7 +245,6 @@ public class AndroidPluginScript
     {
         if (!IsPC())
         {
-            CurrentActivity.getInstance().JavaObject.Call("initAppsFlyer");
         }
         else
         {

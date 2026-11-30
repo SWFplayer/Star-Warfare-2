@@ -14,8 +14,6 @@ public class CursorManager : MonoBehaviour
     }
 
     public bool isCursorLocked { get; private set; }
-    
-    public KeyCode toggleKey = KeyCode.F1;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Initialize()
@@ -34,8 +32,8 @@ public class CursorManager : MonoBehaviour
 
     private void Update()
     {
-       
-        if (Input.GetKeyDown(toggleKey))
+
+        if (Input.GetKeyDown(KeyCode.F1) || Input.GetKeyDown(KeyCode.M))
         {
             if (isCursorLocked) UnlockCursor();
             else LockCursor();
