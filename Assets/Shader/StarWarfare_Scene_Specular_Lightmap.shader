@@ -18,7 +18,7 @@ Shader "StarWarfare/Scene/Specular_Lightmap" {
 
 		 Pass {
 		  Name "CONTENTBASE"
-		  Tags { "LIGHTMODE" = "Always" "SHADOWSUPPORT" = "true" "RenderType" = "Opaque" }
+		  Tags { "LIGHTMODE" = "ForwardBase" "SHADOWSUPPORT" = "true" "RenderType" = "Opaque" }
 
 		  CGPROGRAM
 		  #pragma vertex vert

@@ -8,7 +8,7 @@ Material:
   m_PrefabInternal: {fileID: 0}
   m_Name: Campaign01_sj
   m_Shader: {fileID: 4800000, guid: 41961fb3c41add042abfc5e4682ff250, type: 3}
-  m_ShaderKeywords:
+  m_ShaderKeywords: 
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
   m_DoubleSidedGI: 0
@@ -18,37 +18,71 @@ Material:
   m_SavedProperties:
     serializedVersion: 3
     m_TexEnvs:
-      _Emissive:
-        m_Texture: {fileID: 2800000, guid: d92effd6c254ed74997da0e17007cdf9, type: 3}
+    - _2DReflect:
+        m_Texture: {fileID: 2800000, guid: b33b9de8c285b3f4483a485d58214b3e, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      _MainTex:
-        m_Texture: {fileID: 2800000, guid: 0acc05e3ba6d03e4ab249679150b610f, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-      _ReflectionAlpha:
-        m_Texture: {fileID: 2800000, guid: 27f86ef9568a15045b077f95e24432c5, type: 3}
-        m_Scale: {x: 1, y: 1}
-        m_Offset: {x: 0, y: 0}
-      _ReflectionCube:
+    - _Cube:
         m_Texture: {fileID: 8900000, guid: 0634272d1148c094a8f6ab18537b40f0, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
-      _SpecTex:
+    - _Emissive:
+        m_Texture: {fileID: 2800000, guid: d92effd6c254ed74997da0e17007cdf9, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _MainTex:
+        m_Texture: {fileID: 2800000, guid: 0acc05e3ba6d03e4ab249679150b610f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _RGBA:
+        m_Texture: {fileID: 2800000, guid: 0acc05e3ba6d03e4ab249679150b610f, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionAlpha:
+        m_Texture: {fileID: 2800000, guid: 27f86ef9568a15045b077f95e24432c5, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _ReflectionCube:
+        m_Texture: {fileID: 8900000, guid: 0634272d1148c094a8f6ab18537b40f0, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _SpecTex:
         m_Texture: {fileID: 2800000, guid: 588d83a5408a94443a7a54e6cf71135d, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _lightTex:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _normalmap:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _paintMask:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     m_Floats:
-      _Attenuation: 0.42857143
-      _DetailNormalMulti: 1
-      _GlossPower: 0
-      _LightMap: 0.77
-      _ReflectionPower: 0.73214287
-      _Shininess: 1
-      _SpecularPower: 2.03
-      _UVDetailNormalTile: 1
+    - _Attenuation: 0.42857143
+    - _DetailNormalMulti: 1
+    - _GlossPower: 0
+    - _LightMap: 0.77
+    - _LightPower: 1
+    - _Param1: 0.6
+    - _Param2: 0.07
+    - _ReflectionPower: 0.782
+    - _Shininess: 1
+    - _SpecularPower: 7
+    - _UVDetailNormalTile: 1
+    - _lightRate: 0.5
+    - _shininess: 0.984127
+    - _specMultiple: 1
+    - _useCustomColor: 0
     m_Colors:
-      _Color: {r: 0.7058823, g: 0.7058823, b: 0.7058823, a: 1}
-      _EyeDir: {r: 0, g: 0, b: 0, a: 0}
-      _LightDir: {r: 2.81, g: -0.32, b: -2, a: 0}
-      _SpecColor: {r: 1, g: 0.8918864, b: 0.6985294, a: 1}
+    - _Color: {r: 0.7058823, g: 0.7058823, b: 0.7058823, a: 1}
+    - _CubeColor: {r: 0, g: 0, b: 0, a: 1}
+    - _EyeDir: {r: 0, g: 0, b: 0, a: 0}
+    - _LightDir: {r: 2.81, g: -0.32, b: -2, a: 0}
+    - _SpecColor: {r: 1, g: 0.8918864, b: 0.6985294, a: 1}
+    - _paintColor: {r: 1, g: 0, b: 0, a: 1}
+    - _specColor: {r: 0, g: 0, b: 0, a: 1}

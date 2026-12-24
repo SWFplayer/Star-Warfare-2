@@ -14,75 +14,40 @@ Shader "StarWarfare/Middle/Scene/Specular_Lightmap_LOD100"
 			LOD 100
 			Tags { "RenderType" = "Opaque" }
 
-			Pass
-			{
-				Name "CONTENTBASE"
-				Tags { "LightMode" = "Always" }
+			CGPROGRAM
+			#pragma surface surf CustomSpecularLightmap fullforwardshadows
+			#pragma target 3.0
 
-				CGPROGRAM
-				#include "UnityCG.cginc"
-				#pragma vertex vert
-				#pragma fragment frag
-				#pragma target 3.0
-				#pragma multi_compile_fog
-				#pragma multi_compile LIGHTMAP_OFF LIGHTMAP_ON
+			sampler2D _MainTex;
+			fixed4 _Color;
+			half _LightPower;
+			half _Attenuation;
 
-				sampler2D _MainTex;
-				float4 _MainTex_ST;
-				fixed4 _Color;
+			struct Input {
+				float2 uv_MainTex;
+			};
 
-				#ifdef LIGHTMAP_ON
-				float _LightMap;
-				#endif
-
-				struct appdata
-				{
-					float4 vertex : POSITION;
-					float2 uv : TEXCOORD0;
-					#ifdef LIGHTMAP_ON
-					float2 uv2 : TEXCOORD1;
-					#endif
-				};
-
-				struct v2f
-				{
-					float4 pos : SV_POSITION;
-					float2 uv : TEXCOORD0;
-					#ifdef LIGHTMAP_ON
-					float2 lmUV : TEXCOORD1;
-					#endif
-					UNITY_FOG_COORDS(2)
-				};
-
-				v2f vert(appdata v)
-				{
-					v2f o;
-					o.pos = UnityObjectToClipPos(v.vertex);
-					o.uv = TRANSFORM_TEX(v.uv, _MainTex);
-
-					#ifdef LIGHTMAP_ON
-					o.lmUV = v.uv2.xy * unity_LightmapST.xy + unity_LightmapST.zw;
-					#endif
-
-					UNITY_TRANSFER_FOG(o, o.pos);
-					return o;
-				}
-
-				fixed4 frag(v2f i) : SV_Target
-				{
-					fixed4 col = tex2D(_MainTex, i.uv) * _Color;
-
-					#ifdef LIGHTMAP_ON
-					fixed3 lm = (2.0 * UNITY_SAMPLE_TEX2D(unity_Lightmap, i.lmUV).rgb) * _LightMap;
-					col.rgb *= lm;
-					#endif
-
-					col.a = 0.0;
-					UNITY_APPLY_FOG(i.fogCoord, col);
-					return col;
-				}
-				ENDCG
+			void surf(Input IN, inout SurfaceOutput o) {
+				o.Albedo = tex2D(_MainTex, IN.uv_MainTex).rgb;
+				o.Alpha = 1.0;
 			}
+
+			inline fixed4 LightingCustomSpecularLightmap(SurfaceOutput s, fixed3 lightDir, half3 viewDir, fixed atten) {
+				half NdotL = _LightPower;
+
+				half3 shadow = _Attenuation * 2.0;
+				half3 ambient = UNITY_LIGHTMODEL_AMBIENT.rgb;
+
+				half3 diffLight = lerp(shadow * NdotL, ambient + 1.0, ambient);
+
+				fixed3 color = (s.Albedo * diffLight) * _Color.rgb;
+
+				fixed4 c;
+				c.rgb = color;
+				c.a = 1.0;
+				return c;
+			}
+			ENDCG
 		}
 			Fallback "Mobile/Diffuse"
 }

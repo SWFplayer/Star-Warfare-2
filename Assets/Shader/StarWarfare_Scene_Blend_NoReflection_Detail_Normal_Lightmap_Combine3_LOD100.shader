@@ -22,28 +22,37 @@ Shader "StarWarfare/Scene/Blend_NoReflection_Detail_Normal_Lightmap_Combine3_LOD
 			Tags { "RenderType" = "Opaque" }
 
 			CGPROGRAM
-			#pragma surface surf Lambert noforwardadd nolightmap nodynlightmap nodirlightmap
-			#pragma target 2.0
+			#pragma surface surf CustomSpecularLightmap fullforwardshadows
+			#pragma target 3.0
 
 			sampler2D _MainTex;
-			sampler2D _MainTexB;
-			sampler2D _MaskMap;
 			fixed4 _Color;
-			half _LightMap;
+			half _LightPower;
+			half _Attenuation;
 
 			struct Input {
 				float2 uv_MainTex;
-				float2 uv_MainTexB;
-				float4 color : COLOR;       
 			};
 
 			void surf(Input IN, inout SurfaceOutput o) {
-				fixed3 mainTex = tex2D(_MainTex, IN.uv_MainTex).rgb * _Color.rgb;
-				fixed3 mainTexB = tex2D(_MainTexB, IN.uv_MainTexB).rgb;
+				o.Albedo = tex2D(_MainTex, IN.uv_MainTex).rgb;
+				o.Alpha = 1.0;
+			}
 
-				float mask = tex2D(_MaskMap, IN.color.xy).x;
+			inline fixed4 LightingCustomSpecularLightmap(SurfaceOutput s, fixed3 lightDir, half3 viewDir, fixed atten) {
+				half NdotL = _LightPower;
 
-				o.Albedo = lerp(mainTexB, mainTex, mask);
+				half3 shadow = _Attenuation * 2.0;
+				half3 ambient = UNITY_LIGHTMODEL_AMBIENT.rgb;
+
+				half3 diffLight = lerp(shadow * NdotL, ambient + 1.0, ambient);
+
+				fixed3 color = (s.Albedo * diffLight) * _Color.rgb;
+
+				fixed4 c;
+				c.rgb = color;
+				c.a = 1.0;
+				return c;
 			}
 			ENDCG
 		}

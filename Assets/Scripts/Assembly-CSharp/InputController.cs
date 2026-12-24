@@ -200,44 +200,49 @@ public class InputController
 		bool flag = false;
         if (Application.platform != RuntimePlatform.IPhonePlayer && Application.platform != RuntimePlatform.Android)
         {
-            if (Input.GetButton("Positive1") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 1)
+            if (player != null && !player.IsBoss && player.InPlayingState())
             {
-                HUDBase.instance.m_SkillHUDManager.m_SkillList[0].OnClick();
-            }
-            if (Input.GetButton("Positive2") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 2)
-            {
-                HUDBase.instance.m_SkillHUDManager.m_SkillList[1].OnClick();
-            }
-            if (Input.GetButton("Positive3") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 3)
-            {
-                HUDBase.instance.m_SkillHUDManager.m_SkillList[2].OnClick();
-            }
-            if (Input.GetButton("FireSwitch") && fireSwitchTimer.Ready())
-            {
-                AutoFireSwitch = !AutoFireSwitch;
-                fireSwitchTimer.Do();
-            }
-            if (Input.GetButtonDown("Positive4") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager)
-            {
-                HUDBase.instance.m_Weapon.ChangeWeaponByJoystick();
-            }
-            if (CursorManager.Instance == null || CursorManager.Instance.isCursorLocked)
-            {
-                if (Input.GetButton("Fire1"))
+                if (Input.GetButton("Skill1Button") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 1)
                 {
-                    inputInfo.fire = true;
+                    HUDBase.instance.m_SkillHUDManager.m_SkillList[0].OnClick();
+                }
+                if (Input.GetButton("Skill2Button") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 2)
+                {
+                    HUDBase.instance.m_SkillHUDManager.m_SkillList[1].OnClick();
+                }
+                if (Input.GetButton("Skill3Button") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager && HUDBase.instance.m_SkillHUDManager.m_SkillList.Count >= 3)
+                {
+                    HUDBase.instance.m_SkillHUDManager.m_SkillList[2].OnClick();
+                }
+
+            }
+
+            if (player != null && !player.IsBoss && player.InPlayingState())
+            {
+                if (Input.GetButtonDown("ChangeWeaponButton") && null != HUDBase.instance && null != HUDBase.instance.m_SkillHUDManager)
+                {
+                    HUDBase.instance.m_Weapon.ChangeWeaponByJoystick();
+                }
+            }
+            if (player != null && !player.IsBoss && player.InPlayingState())
+            {
+                if (CursorManager.Instance == null || CursorManager.Instance.isCursorLocked)
+                {
+                    if (Input.GetButton("ShootButton"))
+                    {
+                        inputInfo.fire = true;
+                    }
+                    else
+                    {
+                        inputInfo.fire = AutoFireSwitch;
+                    }
                 }
                 else
                 {
-                    inputInfo.fire = AutoFireSwitch;
+                    inputInfo.fire = false;
                 }
             }
-            else
-            {
-                inputInfo.fire = false;
-            }
-
-            if (HUDBase.instance != null && HUDBase.instance.m_BossStickmanager != null)
+            if (HUDBase.instance != null && HUDBase.instance.m_BossStickmanager != null && player.IsBoss)
             {
                 var skillJoysticks = HUDBase.instance.m_BossStickmanager.m_SkillJoysticks;
 
@@ -252,15 +257,15 @@ public class InputController
                     }
                 };
 
-                if (Input.GetButtonDown("Fire5")) triggerBossSkill(0);
+                if (Input.GetButtonDown("BossSkill5Button")) triggerBossSkill(4);
 
-                if (Input.GetButtonDown("Fire4")) triggerBossSkill(1);
+                if (Input.GetButtonDown("BossSkill4Button")) triggerBossSkill(3);
 
-                if (Input.GetButtonDown("Fire3")) triggerBossSkill(2);
+                if (Input.GetButtonDown("BossSkill3Button")) triggerBossSkill(2);
 
-                if (Input.GetButtonDown("Fire2")) triggerBossSkill(3);
+                if (Input.GetButtonDown("BossSkill2Button")) triggerBossSkill(1);
 
-                if (Input.GetButtonDown("Fire1")) triggerBossSkill(0);
+                if (Input.GetButtonDown("BossSkill1Button")) triggerBossSkill(0);
             }
 
             moveDirection = new Vector3(Input.GetAxis("Horizontal"), 0f, Input.GetAxis("Vertical"));
@@ -292,21 +297,8 @@ public class InputController
                     onlineHud.OpenScorePage(!isCurrentlyOpen);
                 }
             }
-            if (Input.GetButtonDown("ItemUse"))
-            {
-                if (GameApp.GetInstance().GetGameMode().IsVSMode())
-                {
-                    if (HUDBase.instance != null && HUDBase.instance.m_KillStreakHUDManager != null && HUDBase.instance.m_KillStreakHUDManager.GetKillStreakList().Count > 0)
-                    {
-                        HUDBase.instance.m_KillStreakHUDManager.GetKillStreakList()[0].OnClick();
-                    }
-                }
-                else if (HUDBase.instance != null && HUDBase.instance.m_StateItem != null && HUDBase.instance.m_StateItem.ItemsGrid != null && HUDBase.instance.m_StateItem.ItemsGrid.transform.childCount > 0 && HUDBase.instance.m_StateItem.ItemsGrid.transform.GetChild(0).GetComponent<ItemButton>() != null)
-                {
-                    HUDBase.instance.m_StateItem.ItemsGrid.transform.GetChild(0).GetComponent<ItemButton>().OnClick();
-                }
-            }
-            if (HUDBase.instance != null && (HUDBase.instance.m_BossStickmanager == null || !HUDBase.instance.m_BossStickmanager.gameObject.activeInHierarchy))
+
+            if (HUDBase.instance != null && (HUDBase.instance.m_BossStickmanager == null || !HUDBase.instance.m_BossStickmanager.gameObject.activeInHierarchy) && player.InPlayingState())
             {
 
                 System.Action<int> useItemSlot = (slotIndex) =>

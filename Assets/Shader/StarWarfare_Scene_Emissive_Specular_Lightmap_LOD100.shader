@@ -15,29 +15,41 @@ Shader "StarWarfare/Scene/Emissive_Specular_Lightmap_LOD100" {
 	}
 
 		SubShader{
-			LOD 100
-			Tags { "RenderType" = "Opaque" }
+				LOD 100
+				Tags { "RenderType" = "Opaque" }
 
 			CGPROGRAM
-			#pragma surface surf Lambert noforwardadd nolightmap nodynlightmap nodirlightmap
-			#pragma target 2.0
+			#pragma surface surf CustomSpecularLightmap fullforwardshadows
+			#pragma target 3.0
 
 			sampler2D _MainTex;
-			sampler2D _Emissive;
-			half _LightMap;
+			fixed4 _Color;
+			half _LightPower;
+			half _Attenuation;
 
 			struct Input {
 				float2 uv_MainTex;
 			};
 
 			void surf(Input IN, inout SurfaceOutput o) {
-				fixed4 mainTex = tex2D(_MainTex, IN.uv_MainTex);
-
-				o.Albedo = mainTex.rgb;
-
-				o.Emission = tex2D(_Emissive, IN.uv_MainTex).rgb;
-
+				o.Albedo = tex2D(_MainTex, IN.uv_MainTex).rgb;
 				o.Alpha = 1.0;
+			}
+
+			inline fixed4 LightingCustomSpecularLightmap(SurfaceOutput s, fixed3 lightDir, half3 viewDir, fixed atten) {
+				half NdotL = _LightPower;
+
+				half3 shadow = _Attenuation * 1.0;
+				half3 ambient = UNITY_LIGHTMODEL_AMBIENT.rgb;
+
+				half3 diffLight = lerp(shadow * NdotL, ambient + 1.0, ambient);
+
+				fixed3 color = (s.Albedo * diffLight) * _Color.rgb;
+
+				fixed4 c;
+				c.rgb = color;
+				c.a = 1.0;
+				return c;
 			}
 			ENDCG
 	}

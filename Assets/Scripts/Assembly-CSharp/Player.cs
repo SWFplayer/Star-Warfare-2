@@ -2269,8 +2269,9 @@ public class Player : GameUnit
 			}
 		}
 
-		public void GetKnocked()
+		public void GetKnocked(float deltaTime)
 		{
+			float frameScale = deltaTime * 60f;
 			string name = AnimationString.Attacked;
 			if (knockedSpeed < 0f)
 			{
@@ -2295,12 +2296,12 @@ public class Player : GameUnit
 				}
 				else
 				{
-					cc.Move(entityTransform.forward * num + ((!IsLocal()) ? Vector3.zero : Vector3.down));
+					cc.Move((entityTransform.forward * num + ((!IsLocal()) ? Vector3.zero : Vector3.down)) * frameScale);
 				}
 			}
 			else if (AnimationPlayed(name, 0.5f))
 			{
-				cc.Move(entityTransform.forward * knockedSpeed * 0.3f + ((!IsLocal()) ? Vector3.zero : Vector3.down));
+				cc.Move((entityTransform.forward * knockedSpeed * 0.3f + ((!IsLocal()) ? Vector3.zero : Vector3.down)) * frameScale);
 				if (AnimationPlayed(name, 1f) || inputController.inputInfo.IsMoving())
 				{
 					SetState(IDLE_STATE);
@@ -2312,7 +2313,7 @@ public class Player : GameUnit
 			}
 			else
 			{
-				cc.Move(entityTransform.forward * knockedSpeed + ((!IsLocal()) ? Vector3.zero : Vector3.down));
+				cc.Move((entityTransform.forward * knockedSpeed + ((!IsLocal()) ? Vector3.zero : Vector3.down)) * frameScale);
 			}
 		}
 

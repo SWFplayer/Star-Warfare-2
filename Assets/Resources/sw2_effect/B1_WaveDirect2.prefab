@@ -307,6 +307,7 @@ GameObject:
   - component: {fileID: 65492842699383957}
   - component: {fileID: 114150646884989824}
   - component: {fileID: 54880619614767448}
+  - component: {fileID: 114510000000000004}
   m_Layer: 16
   m_Name: shizi02.5
   m_TagString: Untagged
@@ -412,6 +413,7 @@ GameObject:
   - component: {fileID: 65477046003934300}
   - component: {fileID: 114045458335737618}
   - component: {fileID: 54722951815217645}
+  - component: {fileID: 114510000000000003}
   m_Layer: 16
   m_Name: shizi02
   m_TagString: Untagged
@@ -465,6 +467,7 @@ GameObject:
   - component: {fileID: 65841364053301648}
   - component: {fileID: 114967328832014496}
   - component: {fileID: 54291844617409189}
+  - component: {fileID: 114510000000000001}
   m_Layer: 16
   m_Name: shizi01
   m_TagString: Untagged
@@ -486,6 +489,7 @@ GameObject:
   - component: {fileID: 65328299215684997}
   - component: {fileID: 114633296557590524}
   - component: {fileID: 54132862189046193}
+  - component: {fileID: 114510000000000002}
   m_Layer: 16
   m_Name: shizi01.5
   m_TagString: Untagged
@@ -541,6 +545,7 @@ GameObject:
   - component: {fileID: 65370222726513266}
   - component: {fileID: 114574304967836189}
   - component: {fileID: 54009931292380359}
+  - component: {fileID: 114510000000000005}
   m_Layer: 16
   m_Name: shizi03
   m_TagString: Untagged
@@ -1503,6 +1508,76 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ParentTransform: {fileID: 4711914853252429}
   RootScript: {fileID: 114587397909062814}
+--- !u!114 &114510000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1884547391421755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31324d8f95dc3ac2d70a41ff0d9f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  life: 0.75
+  destroySound: 
+  type: 1
+--- !u!114 &114510000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1946936116752871}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31324d8f95dc3ac2d70a41ff0d9f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  life: 1.25
+  destroySound: 
+  type: 1
+--- !u!114 &114510000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1709867586078768}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31324d8f95dc3ac2d70a41ff0d9f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  life: 1.75
+  destroySound: 
+  type: 1
+--- !u!114 &114510000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1632457200066912}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31324d8f95dc3ac2d70a41ff0d9f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  life: 2.25
+  destroySound: 
+  type: 1
+--- !u!114 &114510000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 1
+  m_PrefabParentObject: {fileID: 0}
+  m_PrefabInternal: {fileID: 100100000}
+  m_GameObject: {fileID: 1985305603660343}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 31324d8f95dc3ac2d70a41ff0d9f0247, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  life: 2.75
+  destroySound: 
+  type: 1
 --- !u!114 &114574304967836189
 MonoBehaviour:
   m_ObjectHideFlags: 1

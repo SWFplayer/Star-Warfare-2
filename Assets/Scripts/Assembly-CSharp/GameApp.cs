@@ -154,7 +154,7 @@ public class GameApp
 			instance.PreviousOrientation = DeviceOrientation.Portrait;
 			instance.LogoFirstPop = true;
 			instance.AdsPoped = false;
-			Application.targetFrameRate = 240;
+			Application.targetFrameRate = 360;
 			instance.userState.mGraphicQuality.ApplayQuality();
             if (!Application.isMobilePlatform)
             {

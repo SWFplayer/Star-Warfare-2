@@ -7,7 +7,7 @@ Material:
   m_PrefabParentObject: {fileID: 0}
   m_PrefabInternal: {fileID: 0}
   m_Name: W3_Boom_Fire01b
-  m_Shader: {fileID: 4800000, guid: fc89aafe13d8d6d4985e8546c2f4453e, type: 3}
+  m_Shader: {fileID: 4800000, guid: fec471a9e5ede10409e7d4592e0adf5b, type: 3}
   m_ShaderKeywords: 
   m_LightmapFlags: 4
   m_EnableInstancingVariants: 0
@@ -26,16 +26,32 @@ Material:
         m_Texture: {fileID: 2800000, guid: 68ada530624bd97498a10eff6ebb38de, type: 3}
         m_Scale: {x: 2, y: 2}
         m_Offset: {x: 0, y: 0}
+    - _Cube:
+        m_Texture: {fileID: 8900000, guid: 0f5648c0f0ae60c4b88efcfb637f3605, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
+    - _Cutout:
+        m_Texture: {fileID: 0}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _MainTex:
         m_Texture: {fileID: 2800000, guid: 967e19500e72e7649a299e8792011627, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Floats:
     - _Distortion: 0.1632124
+    - _EdgeAlpha: 1
+    - _FrezFalloff: 4
+    - _FrezPow: 0.25
     - _Gloss: 0.5
     - _InvFade: 1
     - _Lighten: 3
     - _LightenMain: 1.5
+    - _Metalics: 0.5
+    - _Offset: 1
+    - _Reflection: 0.5
+    - _ScrollSpeed: 2
+    - _Shininess: 1.5
     - _Speed01: -5
     - _Speed02: 10
     m_Colors:
@@ -43,4 +59,5 @@ Material:
     - _Color01: {r: 1, g: 1, b: 1, a: 1}
     - _Color02: {r: 1, g: 0.9440559, b: 0, a: 1}
     - _Color03: {r: 1, g: 0.60839164, b: 0, a: 1}
+    - _SpecColor: {r: 1, g: 1, b: 1, a: 1}
     - _TintColor: {r: 0.08208954, g: 0.080864325, b: 0.080864325, a: 0.5019608}

@@ -52,21 +52,15 @@ Shader "StarWarfare/Scene/Reflection_Specular_Emissive_Lightmap" {
 				float3 reflectionDir;
 			};
 
-			void vert(inout appdata_full v, out Input o) {
+			void vert(inout appdata_full v, out Input o)
+			{
 				UNITY_INITIALIZE_OUTPUT(Input, o);
 
 				float3 worldPos = mul(unity_ObjectToWorld, v.vertex).xyz;
-				float3 worldNormal = UnityObjectToWorldNormal(v.normal);
+				float3 worldNormal = normalize(UnityObjectToWorldNormal(v.normal));
 				float3 viewDir = normalize(_WorldSpaceCameraPos - worldPos);
 
-				float4 viewPos = mul(unity_WorldToObject, float4(_WorldSpaceCameraPos, 1.0));
-				float3 eyeDirObj = (viewPos.xyz * 1.0) - v.vertex.xyz;
-				float3 eyeDirObjN = normalize(eyeDirObj);
-				float3 reflObj = eyeDirObjN - (2.0 * dot(v.normal, eyeDirObjN) * v.normal);
-
-				float3 reflWorld = mul((float3x3)unity_ObjectToWorld, reflObj);
-
-				o.reflectionDir = float3(-reflWorld.x, -reflWorld.y, reflWorld.z);
+				o.reflectionDir = reflect(-viewDir, worldNormal);
 			}
 
 			void surf(Input IN, inout SurfaceOutputRefl o) {

@@ -33,7 +33,7 @@ public class SendPickUpInfoResponse : Response
 	public override void ProcessLogic()
 	{
 		GameWorld gameWorld = GameApp.GetInstance().GetGameWorld();
-		if (gameWorld != null && (gameWorld.State == GameState.Playing || !GameApp.GetInstance().GetGameMode().IsVSMode()))
+		if (gameWorld != null && (gameWorld.State == GameState.Playing || !GameApp.GetInstance().GetGameMode().IsVSMode()) && RandomPickUpManagerScript.instance != null)
 		{
 			RandomPickUpManagerScript.instance.SpawnItemFromOnlineForTheFirstTime(pickUpInfoList, randomPickUpQueue);
 		}

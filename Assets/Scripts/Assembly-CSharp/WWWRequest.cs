@@ -14,15 +14,14 @@ public abstract class WWWRequest
     public IEnumerator Send()
     {
         WWW www = null;
-        if (this.GetBytes() == null)
+        byte[] body = this.GetBytes();
+        if (body == null)
         {
             www = new WWW(this.GetUrl());
         }
         else
         {
-            Hashtable _htable = new Hashtable();
-            _htable.Add("Connection", "close");
-            www = new WWW(this.GetUrl(), this.GetBytes(), _htable);
+            www = new WWW(this.GetUrl(), body);
         }
         if (null != DebugUI.mInstance)
         {

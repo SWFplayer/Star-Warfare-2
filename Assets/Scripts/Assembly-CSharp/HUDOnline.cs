@@ -112,20 +112,12 @@ public class HUDOnline : HUDBase, UIMsgListener
             ScorePage.SetActive(true);
             ScoreButton.GetComponentInChildren<UISprite>().spriteName = "score_d";
             
-            if (CursorManager.Instance != null)
-            {
-                CursorManager.Instance.UnlockCursor();
-            }
         }
         else
         {
             ScorePage.SetActive(false);
             ScoreButton.GetComponentInChildren<UISprite>().spriteName = "score_n";
             
-            if (CursorManager.Instance != null)
-            {
-                CursorManager.Instance.LockCursor();
-            }
         }
         mIsScorePageOpen = open;
     }

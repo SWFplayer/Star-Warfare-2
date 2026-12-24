@@ -80,7 +80,10 @@ public class LoadingUIScript : MonoBehaviour
 		Random_Tip.text = string.Empty;
 		mIsLoading = false;
 		VirtualCursorScript._ShowCursor();
-        if (CursorManager.Instance != null) CursorManager.Instance.UnlockCursor();
+        if (!Application.isMobilePlatform)
+        {
+            if (CursorManager.Instance != null) CursorManager.Instance.UnlockCursor();
+        }
         base.gameObject.SetActive(false);
 		if (!(InterMissionScript.GetInstance() != null))
 		{

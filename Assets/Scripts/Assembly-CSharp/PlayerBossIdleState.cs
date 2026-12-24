@@ -38,7 +38,7 @@ internal class PlayerBossIdleState : PlayerBossState
 			AudioManager.GetInstance().StopSound(player.CurrentBossSkill.MoveAudioName);
 			player.PlayAnimation(AnimationString.ENEMY_IDLE, WrapMode.Loop);
 		}
-		if (player.IsLocal() && Input.GetButtonUp("Jump"))
+		if (player.IsLocal() && Input.GetButtonDown("JumpButton"))
 		{
 			player.SetState(Player.BOSS_JUMP_STATE);
 			if (GameApp.GetInstance().GetGameMode().IsBossVSPlayer())

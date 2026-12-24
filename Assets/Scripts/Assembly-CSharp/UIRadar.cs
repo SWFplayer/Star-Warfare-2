@@ -547,7 +547,7 @@ public class UIRadar : GameUI
                         }
                     }
                 }
-                if (Input.GetButtonUp("Bomb"))
+                if (Input.GetButtonDown("Bomb"))
                 {
                     this.RebirthButton.SendMessage("OnClick", SendMessageOptions.DontRequireReceiver);
                 }
@@ -760,7 +760,7 @@ public class UIRadar : GameUI
                     }
                 }
 
-                if (Input.GetButtonUp("Bomb"))
+                if (Input.GetButtonDown("Bomb"))
                 {
                     Bomb();
                 }
