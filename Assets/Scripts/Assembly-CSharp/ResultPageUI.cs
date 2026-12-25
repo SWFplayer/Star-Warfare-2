@@ -142,7 +142,7 @@ public class ResultPageUI : MonoBehaviour, UIMsgListener
 
 	public Transform KillInfoInitPosition;
 
-	[HideInInspector]
+	
 	public static bool IsGoToShop;
 
 	public static bool IsGoToIap;

@@ -52,13 +52,13 @@ public class MapPanelScript : MonoBehaviour, UIMsgListener
 
 	public GameObject MaterialHintTemplate;
 
-	[HideInInspector]
+	
 	public List<LevelButtonScript> m_LevelButtons = new List<LevelButtonScript>();
 
-	[HideInInspector]
+	
 	public UIPanel m_Panel;
 
-	[HideInInspector]
+	
 	public UITexture m_MapSprite;
 
 	private TweenTransform m_TweenTransform;

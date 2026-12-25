@@ -19,27 +19,27 @@ public class UIScrollBar : UIWidgetContainer
 
 	public OnDragFinished onDragFinished;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UISprite mBG;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UISprite mFG;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Direction mDir;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private bool mInverted;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private float mScroll;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private float mSize = 1f;
 

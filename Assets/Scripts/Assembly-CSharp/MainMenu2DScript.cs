@@ -70,7 +70,7 @@ public class MainMenu2DScript : MonoBehaviour, UIMsgListener
 
 	private bool isGoingToMultiMenu;
 
-	[HideInInspector]
+	
 	public static string mInitTimeAnalyseString = string.Empty;
 
 	private DateTime lastInitTime = DateTime.Now;

@@ -5,27 +5,27 @@ using UnityEngine;
 [Serializable]
 public class BMFont
 {
-	[HideInInspector]
+	
 	[SerializeField]
 	private int mSize;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private int mBase;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private int mWidth;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private int mHeight;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string mSpriteName;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private List<BMGlyph> mSaved = new List<BMGlyph>();
 

@@ -20,10 +20,10 @@ public class ItemGoodsScript : MonoBehaviour
 
 	public UISprite GoodsSelectBackground;
 
-	[HideInInspector]
+	
 	public int mAmount;
 
-	[HideInInspector]
+	
 	public float mPrice;
 
 	private int mItemId;

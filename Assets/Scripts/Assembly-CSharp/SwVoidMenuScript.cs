@@ -62,7 +62,7 @@ public class SwVoidMenuScript : MonoBehaviour
 
 	public UILabel upgradeSlotCost;
 
-	[HideInInspector]
+	
 	public List<SwVoidIconScript> m_SwVoidIcons = new List<SwVoidIconScript>();
 
 	private bool needUpdate = true;
@@ -113,7 +113,7 @@ public class SwVoidMenuScript : MonoBehaviour
 
 	public GameObject MaterialPanel;
 
-	[HideInInspector]
+	
 	public List<UIDailyRewardInfo> materialChestInfo = new List<UIDailyRewardInfo>();
 
 	public SwVoidMaterialInfo[] materialNeedObjs;

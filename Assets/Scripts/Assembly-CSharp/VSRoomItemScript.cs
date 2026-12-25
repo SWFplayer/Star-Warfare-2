@@ -25,13 +25,13 @@ public class VSRoomItemScript : MonoBehaviour
 
 	private List<UIWidget> mWidgets = new List<UIWidget>();
 
-	[HideInInspector]
+	
 	public string DisplayStringOnLabel;
 
-	[HideInInspector]
+	
 	public byte mWinCondition;
 
-	[HideInInspector]
+	
 	public short mWinValue;
 
 	public Mode mPVEMapMode;

@@ -6,16 +6,16 @@ using UnityEngine;
 [RequireComponent(typeof(UISprite))]
 public class UISpriteAnimation : MonoBehaviour
 {
-	[HideInInspector]
+	
 	[SerializeField]
 	private int mFPS = 30;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string mPrefix = string.Empty;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private bool mLoop = true;
 
 	private UISprite mSprite;

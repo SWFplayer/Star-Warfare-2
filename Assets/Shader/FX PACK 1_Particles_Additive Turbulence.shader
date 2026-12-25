@@ -21,7 +21,7 @@ Shader "FX PACK 1/Particles/Additive Turbulence" {
 
 			CGPROGRAM
 
-			#pragma surface surf UnlitParticle fullforwardshadows alpha:blend
+			#pragma surface surf UnlitParticle fullforwardshadows
 			#pragma target 3.0
 
 			sampler2D _MainTex;
@@ -64,7 +64,7 @@ Shader "FX PACK 1/Particles/Additive Turbulence" {
 
 				o.Albedo = fixed3(0,0,0);
 				o.Emission = finalColor.rgb;
-				o.Alpha = finalColor.a;
+				o.Alpha = 1.0;
 			}
 
 			inline fixed4 LightingUnlitParticle(SurfaceOutput s, fixed3 lightDir, fixed3 viewDir, fixed atten) {

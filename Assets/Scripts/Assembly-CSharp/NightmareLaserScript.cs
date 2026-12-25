@@ -16,7 +16,7 @@ public class NightmareLaserScript : MonoBehaviour
 
 	public List<Transform> rollTrans;
 
-	[HideInInspector]
+	
 	public ChargeDoublePistol weapon;
 
 	public bool mIsLeftFire;

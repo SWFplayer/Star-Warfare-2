@@ -24,37 +24,37 @@ public abstract class UITweener : MonoBehaviour
 
 	public static UITweener current;
 
-	[HideInInspector]
+	
 	public Method method;
 
-	[HideInInspector]
+	
 	public Style style;
 
-	[HideInInspector]
+	
 	public AnimationCurve animationCurve = new AnimationCurve(new Keyframe(0f, 0f, 0f, 1f), new Keyframe(1f, 1f, 1f, 0f));
 
-	[HideInInspector]
+	
 	public bool ignoreTimeScale = true;
 
-	[HideInInspector]
+	
 	public float delay;
 
-	[HideInInspector]
+	
 	public float duration = 1f;
 
-	[HideInInspector]
+	
 	public bool steeperCurves;
 
-	[HideInInspector]
+	
 	public int tweenGroup;
 
-	[HideInInspector]
+	
 	public List<EventDelegate> onFinished = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	public GameObject eventReceiver;
 
-	[HideInInspector]
+	
 	public string callWhenFinished;
 
 	private bool mStarted;

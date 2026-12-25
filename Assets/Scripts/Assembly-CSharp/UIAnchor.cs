@@ -33,7 +33,7 @@ public class UIAnchor : MonoBehaviour
 
 	public Vector2 pixelOffset = Vector2.zero;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UIWidget widgetContainer;
 

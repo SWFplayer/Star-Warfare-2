@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class SwVoidIconScript : MonoBehaviour, UIMsgListener
 {
-	[HideInInspector]
+	
 	public int mIndex;
 
 	public UISprite swVoidSelectBackground;

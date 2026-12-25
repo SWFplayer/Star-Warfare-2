@@ -29,19 +29,19 @@ public class IapGoodsScript : MonoBehaviour, UIMsgListener
 
 	public UILabel BonusLabel;
 
-	[HideInInspector]
+	
 	public IapScript.IapType m_IapType;
 
-	[HideInInspector]
+	
 	public int mAmount;
 
-	[HideInInspector]
+	
 	public float mPrice;
 
-	[HideInInspector]
+	
 	public bool mIsDollar;
 
-	[HideInInspector]
+	
 	public int mIndex;
 
 	private List<UIWidget> mWidgets = new List<UIWidget>();

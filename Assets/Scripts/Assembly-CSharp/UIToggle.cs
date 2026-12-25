@@ -26,26 +26,26 @@ public class UIToggle : UIWidgetContainer
 	public List<EventDelegate> onChange = new List<EventDelegate>();
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Transform radioButtonRoot;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private bool startsChecked;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UISprite checkSprite;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Animation checkAnimation;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private GameObject eventReceiver;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string functionName = "OnActivate";
 

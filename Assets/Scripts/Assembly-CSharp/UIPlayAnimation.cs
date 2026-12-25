@@ -24,12 +24,12 @@ public class UIPlayAnimation : MonoBehaviour
 
 	public List<EventDelegate> onFinished = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private GameObject eventReceiver;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private string callWhenFinished;
 
 	private bool mStarted;

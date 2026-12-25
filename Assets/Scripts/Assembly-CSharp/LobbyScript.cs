@@ -54,7 +54,7 @@ public class LobbyScript : MonoBehaviour, UIMsgListener
 
 	public GameObject MaterialPanel;
 
-	[HideInInspector]
+	
 	public List<UIDailyRewardInfo> materialChestInfo = new List<UIDailyRewardInfo>();
 
 	protected ShopUIScript ShopUI;

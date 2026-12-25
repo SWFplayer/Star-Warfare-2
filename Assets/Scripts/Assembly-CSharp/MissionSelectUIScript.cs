@@ -50,12 +50,12 @@ public class MissionSelectUIScript : MonoBehaviour, UIMsgListener
 
 	public float NotFrontPanelAlpha = 0.5f;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	public List<MapPanelScript> m_MapPanels = new List<MapPanelScript>();
 
 	[SerializeField]
-	[HideInInspector]
+	
 	public List<UISprite> m_MapBars = new List<UISprite>();
 
 	private MapPanelScript m_PanelLeft2;

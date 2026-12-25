@@ -9,12 +9,12 @@ public class UIToggledObjects : MonoBehaviour
 
 	public List<GameObject> deactivate;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private GameObject target;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private bool inverse;
 
 	private void Awake()

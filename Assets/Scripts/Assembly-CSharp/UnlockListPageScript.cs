@@ -30,7 +30,7 @@ public class UnlockListPageScript : MonoBehaviour
 
 	public UITweener[] TweenEffects;
 
-	[HideInInspector]
+	
 	public static bool IsGoToCustomize;
 
 	private List<PvpSkill> UnlockedSkills = new List<PvpSkill>();

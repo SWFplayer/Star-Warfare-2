@@ -29,7 +29,7 @@ public class UIStretch : MonoBehaviour
 
 	public Vector2 borderPadding = Vector2.zero;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UIWidget widgetContainer;
 

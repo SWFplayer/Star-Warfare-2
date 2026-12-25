@@ -20,23 +20,23 @@ public class UIWidget : MonoBehaviour
 
 	public static BetterList<UIWidget> list = new BetterList<UIWidget>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	protected Color mColor = Color.white;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	protected Pivot mPivot = Pivot.Center;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	protected int mWidth = 100;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	protected int mHeight = 100;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	protected int mDepth;
 

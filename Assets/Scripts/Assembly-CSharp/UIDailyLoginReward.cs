@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class UIDailyLoginReward : MonoBehaviour
 {
-	[HideInInspector]
+	
 	public int mIndex;
 
 	public GameObject selectBackground;

@@ -40,7 +40,7 @@ public class UILabel : UIWidget
 	[Multiline(6)]
 	private string mText = string.Empty;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private int mFontSize = 16;
 

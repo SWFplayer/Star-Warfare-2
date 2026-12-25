@@ -10,10 +10,10 @@ public class ActiveAnimation : MonoBehaviour
 
 	public List<EventDelegate> onFinished = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	public GameObject eventReceiver;
 
-	[HideInInspector]
+	
 	public string callWhenFinished;
 
 	private Animation mAnim;

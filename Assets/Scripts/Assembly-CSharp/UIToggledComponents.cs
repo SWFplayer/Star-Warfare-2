@@ -11,10 +11,10 @@ public class UIToggledComponents : MonoBehaviour
 	public List<MonoBehaviour> deactivate;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private MonoBehaviour target;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private bool inverse;
 

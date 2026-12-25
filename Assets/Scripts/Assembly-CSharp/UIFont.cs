@@ -15,50 +15,50 @@ public class UIFont : MonoBehaviour
 	}
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Material mMat;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Rect mUVRect = new Rect(0f, 0f, 1f, 1f);
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private BMFont mFont = new BMFont();
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private int mSpacingX;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private int mSpacingY;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private UIAtlas mAtlas;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UIFont mReplacement;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private float mPixelSize = 1f;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private List<BMSymbol> mSymbols = new List<BMSymbol>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private Font mDynamicFont;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private int mDynamicFontSize = 16;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private FontStyle mDynamicFontStyle;
 

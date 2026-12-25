@@ -26,12 +26,12 @@ public class UIPlayTween : MonoBehaviour
 
 	public List<EventDelegate> onFinished = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private GameObject eventReceiver;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private string callWhenFinished;
 
 	private UITweener[] mTweens;

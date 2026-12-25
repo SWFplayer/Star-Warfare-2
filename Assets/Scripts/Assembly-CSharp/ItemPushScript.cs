@@ -32,7 +32,7 @@ public class ItemPushScript : MonoBehaviour, UIMsgListener
 
 	protected float XRight;
 
-	[HideInInspector]
+	
 	public List<ItemGoodsScript> m_Goods = new List<ItemGoodsScript>();
 
 	public GameObject GlowEffect;

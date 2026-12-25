@@ -53,7 +53,7 @@ public class UIPopupList : UIWidgetContainer
 
 	public List<EventDelegate> onChange = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string mSelectedItem;
 
@@ -72,18 +72,18 @@ public class UIPopupList : UIWidgetContainer
 	private float mBgBorder;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private GameObject eventReceiver;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string functionName = "OnSelectionChange";
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private float textScale;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private UIFont font;
 

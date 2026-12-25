@@ -40,26 +40,26 @@ public class UIAtlas : MonoBehaviour
 	}
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Material material;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private List<UISpriteData> mSprites = new List<UISpriteData>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private float mPixelSize = 1f;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private UIAtlas mReplacement;
 
 	[SerializeField]
-	[HideInInspector]
+	
 	private Coordinates mCoordinates;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private List<Sprite> sprites = new List<Sprite>();
 

@@ -78,13 +78,13 @@ public class UIDailyBonus : MonoBehaviour
 
 	public UILabel announcementLabel;
 
-	[HideInInspector]
+	
 	public List<UIDailyQuestInfo> m_DailyQuestInfoList = new List<UIDailyQuestInfo>();
 
-	[HideInInspector]
+	
 	public List<UIDailyLoginReward> m_DailyLoginRewards = new List<UIDailyLoginReward>();
 
-	[HideInInspector]
+	
 	public List<UIDailyRewardInfo> m_DailyRewardInfo = new List<UIDailyRewardInfo>();
 
 	protected UICenterOnChild mCenterOnChild;

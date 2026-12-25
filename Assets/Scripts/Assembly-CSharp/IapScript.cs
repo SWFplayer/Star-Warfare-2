@@ -86,7 +86,7 @@ public class IapScript : MonoBehaviour, UIMsgListener
 
 	private List<SwVoidMaterialInfo> randomMaterialChestInfo = new List<SwVoidMaterialInfo>();
 
-	[HideInInspector]
+	
 	public SwVoidMaterialInfo lastSelected;
 
 	public GameObject allMaterialLineTwo;
@@ -99,13 +99,13 @@ public class IapScript : MonoBehaviour, UIMsgListener
 
 	public IapGoodsScript FreeMithrilGoods;
 
-	[HideInInspector]
+	
 	public List<UIDailyRewardInfo> materialChestInfo = new List<UIDailyRewardInfo>();
 
-	[HideInInspector]
+	
 	public List<IapGoodsScript> m_Goods = new List<IapGoodsScript>();
 
-	[HideInInspector]
+	
 	public List<UISprite> m_Bars = new List<UISprite>();
 
 	protected UICenterOnChild mCenterOnChild;

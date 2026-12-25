@@ -23,15 +23,15 @@ public class UISlider : UIWidgetContainer
 
 	public List<EventDelegate> onChange = new List<EventDelegate>();
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private float rawValue = 1f;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private GameObject eventReceiver;
 
-	[HideInInspector]
+	
 	[SerializeField]
 	private string functionName = "OnSliderChange";
 
